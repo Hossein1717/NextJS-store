@@ -1,5 +1,6 @@
 import { LuUser } from 'react-icons/lu';
 import { currentUser, auth } from '@clerk/nextjs/server';
+//auth is a sync way to get only the user ID
 import Image from 'next/image';
 
 async function UserIcon() {
