@@ -2,7 +2,7 @@
 
 import axios from 'axios';
 import { useSearchParams } from 'next/navigation';
-import React, { useCallback } from 'react';
+import { Suspense, useCallback } from 'react';
 import { loadStripe } from '@stripe/stripe-js';
 import {
     EmbeddedCheckoutProvider,
@@ -14,6 +14,14 @@ const stripePromise = loadStripe(
 );
 
 function CheckoutPage() {
+    return (
+        <Suspense>
+            <Checkout />
+        </Suspense>
+    );
+}
+
+function Checkout() {
     const searchParams = useSearchParams();
     const orderId = searchParams.get('orderId');
     const cartId = searchParams.get('cartId');
