@@ -3,17 +3,21 @@ import FavoriteToggleButton from '@/components/products/FavoriteToggleButton';
 import AddToCart from '@/components/single-product/AddToCart';
 import BreadCrumbs from '@/components/single-product/BreadCrumbs';
 import ProductRating from '@/components/single-product/ProductRating';
-import { fetchSingleProduct } from '@/utils/actions';
+import { fetchSingleProduct, findExistingReview } from '@/utils/actions';
 import { formatCurrency } from '@/utils/format';
 import Image from 'next/image';
+import ShareButton from '@/components/single-product/ShareButton';
+import SubmitReview from '@/components/reviews/SubmitReview';
+import ProductReviews from '@/components/reviews/ProductReviews';
+import { auth } from '@clerk/nextjs/server';
 
 async function SingleProductPage({
     params,
 }: {
     params: Promise<{ id: string }>;
 }) {
-    const resolvedParams = await params;
-    const product = await fetchSingleProduct(resolvedParams.id);
+    const { id: productId } = await params;
+    const product = await fetchSingleProduct(productId);
 
     if (!product) {
         return <EmptyList />;
@@ -21,6 +25,9 @@ async function SingleProductPage({
 
     const { name, image, company, description, price } = product;
     const dollarsAmount = formatCurrency(price);
+    const { userId } = await auth();
+    const reviewDoesNotExist =
+        userId && !(await findExistingReview(userId, productId));
 
     return (
         <section>
@@ -43,9 +50,12 @@ async function SingleProductPage({
                         <h1 className="text-3xl font-bold capitalize">
                             {name}
                         </h1>
-                        <FavoriteToggleButton productId={resolvedParams.id} />
+                        <div className="flex items-center gap-x-2">
+                            <FavoriteToggleButton productId={productId} />
+                            <ShareButton productId={productId} name={name} />
+                        </div>
                     </div>
-                    <ProductRating productId={resolvedParams.id} />
+                    <ProductRating productId={productId} />
                     <h4 className="text-xl mt-2">{company}</h4>
                     <p className="mt-3 text-md bg-muted inline-block p-2 rounded">
                         {dollarsAmount}
@@ -53,9 +63,11 @@ async function SingleProductPage({
                     <p className="mt-6 leading-8 text-muted-foreground">
                         {description}
                     </p>
-                    <AddToCart productId={resolvedParams.id} />
+                    <AddToCart productId={productId} />
                 </div>
             </div>
+            <ProductReviews productId={productId} />
+            {reviewDoesNotExist && <SubmitReview productId={productId} />}
         </section>
     );
 }

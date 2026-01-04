@@ -11,9 +11,18 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'img.clerk.com'
+      },
+      {
+        protocol: 'https',
+        hostname: 'ujgtrdwnxvfnbtotyibf.supabase.co'
       }
     ]
-  }
+  },
+  // experimental: {
+  //   serverActions: {
+  //     bodySizeLimit: '2mb'
+  //   }
+  // }
 };
 
 export default nextConfig;

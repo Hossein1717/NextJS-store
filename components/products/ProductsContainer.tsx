@@ -5,6 +5,7 @@ import { fetchAllProducts } from '@/utils/actions';
 import Link from 'next/link';
 import ProductsGrid from './ProductsGrid';
 import ProductsList from './ProductsList';
+import SectionTitle from '../global/SectionTitle';
 
 async function ProductsContainer({
     layout,
@@ -23,7 +24,7 @@ async function ProductsContainer({
             <section>
                 <div className="flex justify-between items-center">
                     <h4 className="text-lg font-medium">
-                        {totalProducts} products{totalProducts > 1 && 's'}
+                        {totalProducts} product{totalProducts > 1 && 's'}
                     </h4>
                     <div className="flex gap-x-4">
                         <Button
@@ -51,9 +52,7 @@ async function ProductsContainer({
             {/* PRODUCTS */}
             <div>
                 {totalProducts === 0 ? (
-                    <h5 className="text-2xl mt-16">
-                        Sorry, no products matched your search.
-                    </h5>
+                    <SectionTitle text="Sorry, no products found" />
                 ) : layout === 'grid' ? (
                     <ProductsGrid products={products} />
                 ) : (
