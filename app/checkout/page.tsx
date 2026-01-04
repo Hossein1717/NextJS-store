@@ -25,7 +25,7 @@ function CheckoutPage() {
         });
 
         return response.data.clientSecret;
-    }, []);
+    }, [orderId, cartId]);
 
     const options = { fetchClientSecret };
 
